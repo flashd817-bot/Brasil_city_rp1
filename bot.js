@@ -366,7 +366,7 @@ O jogo funciona somente neste grupo.`
 }
 
 async function startBot() {
-  const { state, saveCreds } = await useMultiFileAuthState('./data/auth_info');
+  const { state, saveCreds } = await useMultiFileAuthState('./data/auth_info_V2');
   const { version } = await fetchLatestBaileysVersion();
   const sock = makeWASocket({
     version,
