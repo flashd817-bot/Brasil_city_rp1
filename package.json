@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Bot multiplayer de cidade RP para grupos do WhatsApp",
   "scripts": {
-    "start": "node src/bot.js"
+    "start": "node bot.js"
   },
   "engines": {
     "node": ">=20"
