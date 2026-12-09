@@ -378,20 +378,40 @@ async function startBot() {
   });
 
   sock.ev.on('creds.update', saveCreds);
-  sock.ev.on('connection.update', update => {
+   const pairingPhone = (process.env.WHATSAPP_NUMBER || '').replace(/\D/g, '');
+  let pairingCodeRequested = false;
+
+  sock.ev.on('connection.update', async (update) => {
     const { connection, lastDisconnect, qr } = update;
-    if (qr) {
-      console.log('\nEscaneie este QR Code com o WhatsApp que será usado pelo bot:\n');
-      qrcode.generate(qr, { small: true });
+
+    if (qr && !sock.authState.creds.registered && !pairingCodeRequested) {
+      if (pairingPhone) {
+        pairingCodeRequested = true;
+
+        try {
+          const code = await sock.requestPairingCode(pairingPhone);
+          console.log(`Código de pareamento do WhatsApp: ${code}`);
+        } catch (error) {
+          pairingCodeRequested = false;
+          console.error('Falha ao solicitar código de pareamento:', error.message);
+        }
+      } else {
+        console.log('Configure WHATSAPP_NUMBER no Railway para gerar o código.');
+      }
     }
-    if (connection === 'open') console.log('✅ Brasil City RP conectado ao WhatsApp!');
+
+    if (connection === 'open') {
+      console.log('Brasil City RP conectado ao WhatsApp!');
+    }
+
     if (connection === 'close') {
       const status = lastDisconnect?.error?.output?.statusCode;
+
       if (status !== DisconnectReason.loggedOut) {
         console.log('Conexão encerrada. Reconectando...');
         startBot();
       } else {
-        console.log('Sessão encerrada. Apague auth_info e conecte novamente.');
+        console.log('Sessão do WhatsApp encerrada.');
       }
     }
   });
