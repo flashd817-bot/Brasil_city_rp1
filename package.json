@@ -1,0 +1,20 @@
+{
+  "name": "brasil-city-rp-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot multiplayer de cidade RP para grupos do WhatsApp",
+  "scripts": {
+    "start": "node src/bot.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.24",
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "pino": "^9.6.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}
