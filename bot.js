@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import makeWASocket, {
+  Browsers,
   useMultiFileAuthState,
   DisconnectReason,
   fetchLatestBaileysVersion
