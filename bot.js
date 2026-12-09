@@ -372,7 +372,7 @@ async function startBot() {
     version,
     auth: state,
     logger: pino({ level: 'silent' }),
-    browser: ['Brasil City RP', 'Chrome', '1.0.0'],
+   browser: Browsers.macOS('Chrome'),
     markOnlineOnConnect: false,
     syncFullHistory: false
   });
